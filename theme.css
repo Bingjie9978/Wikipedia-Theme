@@ -41,7 +41,7 @@ body {
 }
 .inline-title {
   font-size: calc(var(--wiki-title-size) * 1em);
-  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--wiki-rule);
   padding: 0px;
   font-family: var(--h1-font);
   line-height: 1.3;
@@ -70,11 +70,11 @@ body{
   margin-top: 1em;
   padding: 0;
   margin-bottom: 0.25em;
-  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--wiki-rule);
   line-height: 1.3;
 }
 .HyperMD-header-1 {
-  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--wiki-rule);
 }
 .cm-header-1 {
   width: fit-content;
@@ -216,7 +216,7 @@ body:not(.frontmatter-blockquote) .frontmatter-container {
   background-color: var(--background-secondary-alt);
   padding: 0.2em;
   line-height: 1.5em;
-  border: 1px solid var(--background-modifier-border);
+  border: 1px solid var(--wiki-rule);
   float: var(--infobox-position);
   clear: var(--infobox-position);
   margin: var(--infobox-margin);
@@ -280,7 +280,7 @@ body:not(.frontmatter-blockquote) .frontmatter-container:not(.is-collapsed) .fro
 
 /* ------ Dividers ------- */
  hr, .markdown-rendered hr {
-  color: var(--background-modifier-border);
+  color: var(--wiki-rule);
   border-width: 1px;
   opacity: 1;
   overflow: hidden;
@@ -309,13 +309,13 @@ body {
 
 .table-view-table > thead > tr > th {
   font-weight: 700;
-  border: solid var(--table-border-width) var(--background-modifier-border);
+  border: solid var(--table-border-width) var(--wiki-rule);
   font-size: 0.9em;
   padding: 0.2em 0.1em;
 }
 .table-view-table > tbody > tr > td {
   text-align: left;
-  border: var(--table-border-width) solid var(--background-modifier-border);
+  border: var(--table-border-width) solid var(--wiki-rule);
   font-weight: 400;
   max-width: 100%;
 }
@@ -339,7 +339,7 @@ body:not(.info-normal) .callout[data-callout="info"]:not([data-callout-metadata~
   width: var(--infobox-width);
   margin: var(--infobox-margin);
   background-color: var(--background-secondary-alt);
-  border: 1px solid var(--background-modifier-border);
+  border: 1px solid var(--wiki-rule);
 }
 
 /* Phones: no floating; infoboxes and images take the full width (issue #23) */
@@ -471,7 +471,7 @@ body {
   clear: right;
   background-color: var(--background-secondary-alt);
   padding: 5px;
-  border: 1px var(--background-modifier-border) solid;
+  border: 1px var(--wiki-rule) solid;
   max-width: var(--img-max-width);
 }
 
@@ -840,6 +840,7 @@ body {
   --color-base-100: #d8dce3;
   --background-secondary-alt: var(--color-base-10);
   --background-modifier-border: #dae1ea31;
+  --wiki-rule: var(--background-modifier-border);
 
   /* links */
   --link-color: hsl(calc(var(--accent-h) + 5), var(--accent-s), calc(var(--accent-l) + 15%));
@@ -868,7 +869,12 @@ body {
 
   /* Main colors */
   --h6-background: rgb(235,235,210);
-  --background-modifier-border: #a2a9b1;
+  /* Two border greys. --wiki-rule (#a2a9b1, Wikipedia's heading/table/button grey) is what this
+     theme's own rules draw with. --background-modifier-border is Obsidian's shared hairline token,
+     used by the app and most plugins for dividers and panel outlines; at the same dark grey every
+     divider becomes a visible frame, so it gets Wikipedia's lighter separator grey. */
+  --wiki-rule: #a2a9b1;
+  --background-modifier-border: #c8ccd1;
   --color-base-00: #ffffff;
   --color-base-05: #f8f9fa;
   --color-base-10: #fafafa;
@@ -888,7 +894,7 @@ body {
 /* ------- Page Gallery ------- */
 
 .page-gallery__tile {
-  border: 1px var(--background-modifier-border) solid;
+  border: 1px var(--wiki-rule) solid;
   padding: 2px;
   background-color: var(--background-secondary-alt);
   padding: 0px;
@@ -982,26 +988,28 @@ body {
   --wiki-heading-border: #a2a9b1;
 }
 
-/* Buttons: light grey with a thin border instead of filled grey blocks */
-button:not(.clickable-icon, .mod-warning, .mod-destructive) {
-  background-color: var(--wiki-button-bg);
-  border: 1px solid var(--wiki-button-border);
-  border-radius: 2px;
-  box-shadow: none;
-  font-weight: bold;
+/* Buttons: light grey with a thin border instead of filled grey blocks.
+   Set through Obsidian's own button variables, not a `button` selector: Obsidian's button rules
+   read these, while plugins that style their own buttons by class keep their look. A rule like
+   `button:not(.clickable-icon)` outranks a plugin's single-class rule and frames every plugin
+   button (chat panels, toolbars, list items). The border is drawn as an inset shadow because
+   Obsidian buttons have `border: 0`. `body.` beats Obsidian's `.theme-*` / `.mod-macos` definitions. */
+body.theme-light,
+body.theme-dark {
+  --interactive-normal: var(--wiki-button-bg);
+  --interactive-hover: var(--wiki-button-bg-hover);
+  --input-shadow: inset 0 0 0 1px var(--wiki-button-border);
+  --input-shadow-hover: inset 0 0 0 1px var(--wiki-button-border-hover);
+  --input-font-weight: var(--font-bold);
 }
-button:not(.clickable-icon, .mod-warning, .mod-destructive):hover {
-  background-color: var(--wiki-button-bg-hover);
-  border-color: var(--wiki-button-border-hover);
-}
+/* Primary buttons in Wikipedia blue. Only .mod-cta, Obsidian's own "primary" class, so plugins opt in. */
 button.mod-cta {
   background-color: var(--wiki-progressive);
-  border-color: var(--wiki-progressive);
+  box-shadow: none;
   --text-color: #ffffff;
 }
 button.mod-cta:hover {
   background-color: var(--wiki-progressive-hover);
-  border-color: var(--wiki-progressive-hover);
 }
 
 /* Dropdowns: bordered box with Wikipedia's expand chevron */
@@ -1018,6 +1026,7 @@ select,
   border: 1px solid var(--wiki-button-border);
   border-radius: 2px;
   box-shadow: none;
+  font-weight: var(--font-normal); /* --input-font-weight is bold for buttons; dropdowns stay regular */
   background-image: var(--wiki-chevron);
   background-repeat: no-repeat;
   background-position: right 0.6em center;
@@ -1031,10 +1040,10 @@ select:hover,
   border-color: var(--wiki-button-border-hover);
 }
 
-/* Search and text inputs: square, thin border */
-input[type='search'],
-input[type='text'] {
-  border-radius: 2px;
+/* Search and text inputs: square corners, via the variable so plugin inputs styled by class are untouched */
+body.theme-light,
+body.theme-dark {
+  --input-radius: 2px;
 }
 .modal.mod-settings input[type='search'] {
   background-color: var(--background-primary);
@@ -1092,7 +1101,7 @@ body.is-popout-modal .titlebar-text {
 .vertical-tab-header-group-title {
   font-size: var(--font-ui-smaller);
   color: var(--text-muted);
-  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--wiki-rule);
   padding-bottom: 0.2em;
   margin-right: var(--size-4-2);
 }
@@ -1259,6 +1268,16 @@ body {
   border-radius: 2px;
 }
 
+/* Obsidian 1.15 shows the vault profile with display: var(--vault-profile-display) under a
+   more specific selector than the hide list below, so it is hidden through the variable. */
+.hide-vault-profile {
+  --vault-profile-display: none;
+}
+/* Obsidian pads the bottom of every view (32px) so the floating status bar doesn't cover it;
+   with the status bar hidden that padding is just empty space (e.g. under chat panels). */
+body.hide-status-bar .workspace-leaf-content .view-content {
+  padding-bottom: var(--safe-area-inset-bottom);
+}
 /* Optional: hide interface elements (Style Settings → Hide interface elements) */
 .hide-vault-profile .workspace-sidedock-vault-profile,
 .hide-right-sidebar-toggle .sidebar-toggle-button.mod-right,
@@ -1290,7 +1309,7 @@ body.hide-scrollbars {
   line-height: 1.3;
 }
 .compact-h2 .markdown-embed-title {
-  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--wiki-rule);
 }
 .fade-block-ids .markdown-rendered .block-id {
   opacity: 0;

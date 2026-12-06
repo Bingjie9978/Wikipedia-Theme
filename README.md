@@ -51,6 +51,10 @@ You can also force any callout float with the alts `left`, `right`, or `info` (s
 
 # Changelog
 
+## 2.1.1
+- Lighter app dividers: Obsidian's shared border colour (used by panels and plugins) is now Wikipedia's light separator grey, while the theme's own headings, tables and infoboxes keep the darker Wikipedia grey.
+- Buttons are styled through Obsidian's button variables, so plugins that style their own buttons keep their look.
+
 ## 2.1.0
 - Works with Obsidian 1.13+ (callout colors).
 - Settings window, file explorer, outline and bookmarks restyled to match the theme.
